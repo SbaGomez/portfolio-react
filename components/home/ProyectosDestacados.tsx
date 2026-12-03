@@ -5,7 +5,9 @@ import ListaProyectos from "@/components/proyectos/ListaProyectos";
 import { proyectos } from "@/data/proyectos";
 
 export default function ProyectosDestacados() {
-  const destacados = proyectos.filter((p) => p.destacado);
+  // Los tres primeros de /proyectos, en el mismo orden: asi el inicio
+  // muestra siempre lo mas reciente sin tener que marcar fichas a mano.
+  const destacados = proyectos.slice(0, 3);
 
   return (
     <section className="sg-section">

@@ -84,5 +84,4 @@ export type Proyecto = {
   /** Si tiene, va como primera slide del slider de capturas. */
   video?: VideoProyecto;
   anonimo: boolean;
-  destacado: boolean;
 };

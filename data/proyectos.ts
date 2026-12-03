@@ -24,7 +24,6 @@ const fichas: Proyecto[] = [
     links: { demo: "https://gymup.sebastiangomez.com.ar" },
     imagenes: [],
     anonimo: false,
-    destacado: false,
   },
   {
     slug: "presupuestador",
@@ -59,7 +58,6 @@ const fichas: Proyecto[] = [
       vertical: { src: "/presupuestador/video-vertical.mp4", poster: "/presupuestador/video-vertical.webp" },
     },
     anonimo: false,
-    destacado: true,
   },
   {
     slug: "generador-qr",
@@ -84,7 +82,6 @@ const fichas: Proyecto[] = [
     links: { repo: "https://github.com/SbaGomez/GeneradorQR" },
     imagenes: ["/proyectos/generadorqr-generador.webp", "/proyectos/generadorqr-verificador.webp"],
     anonimo: false,
-    destacado: false,
   },
   {
     slug: "linealizador-svg",
@@ -109,7 +106,6 @@ const fichas: Proyecto[] = [
     links: { repo: "https://github.com/SbaGomez/LinealizadorSVG" },
     imagenes: ["/proyectos/linealizadorsvg-conversion.webp", "/proyectos/linealizadorsvg-lote.webp"],
     anonimo: false,
-    destacado: false,
   },
   {
     slug: "ecosistema-roleplay",
@@ -140,7 +136,6 @@ const fichas: Proyecto[] = [
       "/proyectos/roleplay-faq.webp",
     ],
     anonimo: false,
-    destacado: true,
   },
   {
     slug: "gestion-propiedades",
@@ -164,7 +159,6 @@ const fichas: Proyecto[] = [
     links: {},
     imagenes: [],
     anonimo: false,
-    destacado: true,
   },
   {
     slug: "gestion-cobros",
@@ -189,7 +183,6 @@ const fichas: Proyecto[] = [
     links: {},
     imagenes: [],
     anonimo: false,
-    destacado: false,
   },
   {
     slug: "visor-infracciones",
@@ -213,7 +206,6 @@ const fichas: Proyecto[] = [
     links: {},
     imagenes: [],
     anonimo: true,
-    destacado: false,
   },
   {
     slug: "validador-contactos",
@@ -237,7 +229,6 @@ const fichas: Proyecto[] = [
     links: {},
     imagenes: [],
     anonimo: true,
-    destacado: false,
   },
   {
     slug: "calculadora-3d",
@@ -261,7 +252,6 @@ const fichas: Proyecto[] = [
     links: { demo: "https://sebastiangomez.com.ar/Calculadora3D/" },
     imagenes: ["/proyectos/calculadora-3d.webp"],
     anonimo: false,
-    destacado: false,
   },
 ];
 

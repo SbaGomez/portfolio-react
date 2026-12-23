@@ -1,0 +1,55 @@
+name: Landing GastosApp
+
+# Misma regla que produccion.yml: se despliega al pushear sobre produccion
+# (o sea al mergear el PR), nunca desde el PR. El filtro de paths evita
+# resubir la landing en cada cambio del portfolio y viceversa.
+on:
+  push:
+    branches: [produccion]
+    paths:
+      - "landings/gastosapp/**"
+      - ".github/workflows/landing-gastosapp.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: landing-gastosapp
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Es HTML estatico: no hay build, se sube la carpeta tal cual.
+      - id: ftp
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./landings/gastosapp/
+          # El usuario FTP entra en public_html, y en Ferozo el subdominio
+          # gastosapp apunta a esta carpeta. No puede ser una que use el
+          # portfolio (cada ruta de Next es una carpeta en public_html),
+          # porque los dos deploys se pisarian.
+          server-dir: ./landing-gastosapp/
+
+      # El hosting corta conexiones FTP cuando hay otro deploy subiendo a la
+      # vez (ECONNRESET en el socket de datos), cosa que pasa cada vez que un
+      # merge dispara esta landing junto con produccion.yml. Se reintenta una
+      # vez despues de esperar a que la otra subida termine.
+      - if: steps.ftp.outcome == 'failure'
+        run: sleep 60
+
+      - if: steps.ftp.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./landings/gastosapp/
+          server-dir: ./landing-gastosapp/

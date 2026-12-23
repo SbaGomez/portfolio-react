@@ -4,8 +4,8 @@ import { tecnologias } from "@/data/tecnologias";
 import { experiencias } from "@/data/experiencia";
 
 describe("proyectos", () => {
-  it("tiene diez fichas", () => {
-    expect(proyectos).toHaveLength(10);
+  it("tiene once fichas", () => {
+    expect(proyectos).toHaveLength(11);
   });
 
   it("no repite slugs", () => {

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GastosApp: sabé cuánto tenés comprometido cada mes</title>
+<meta name="description" content="Cargá tus gastos fijos, cuotas y resúmenes de tarjeta, y mirá cuánto ya tenés comprometido en los próximos meses. Para Android e iPhone.">
+<meta name="theme-color" content="#0f2f37">
+<meta property="og:title" content="GastosApp: sabé cuánto tenés comprometido cada mes">
+<meta property="og:description" content="Cargá tus gastos fijos, cuotas y resúmenes de tarjeta, y mirá cuánto ya tenés comprometido en los próximos meses. Para Android e iPhone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-35 -35 170 170'%3E%3Crect x='-35' y='-35' width='170' height='170' rx='38' fill='%230f2f37'/%3E%3Cdefs%3E%3CclipPath id='c0'%3E%3Crect x='0' y='0' width='28' height='100' rx='8'/%3E%3C/clipPath%3E%3CclipPath id='c1'%3E%3Crect x='36' y='28' width='28' height='72' rx='8'/%3E%3C/clipPath%3E%3CclipPath id='c2'%3E%3Crect x='72' y='54' width='28' height='46' rx='8'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c0)'%3E%3Crect x='0' y='54' width='28' height='46' fill='%235fa8b8'/%3E%3Crect x='0' y='28' width='28' height='22' fill='%23ffbe7d'/%3E%3Crect x='0' y='0' width='28' height='24' fill='%23f3e9d2'/%3E%3C/g%3E%3Cg clip-path='url(%23c1)'%3E%3Crect x='36' y='54' width='28' height='46' fill='%235fa8b8'/%3E%3Crect x='36' y='28' width='28' height='22' fill='%23ffbe7d'/%3E%3C/g%3E%3Cg clip-path='url(%23c2)'%3E%3Crect x='72' y='54' width='28' height='46' fill='%235fa8b8'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f2f37; --card:#17404a; --track:#2a525b; --line:#3b626b;
+  --text:#eaf3f1; --muted:#a9c6c6; --cuotas:#ffbe7d; --fijos:#5fa8b8; --resumen:#f3e9d2; --rojo:#ffa79b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"Familjen Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+svg{display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.barra{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:600;font-size:21px;letter-spacing:-.02em;text-decoration:none}
+.logo svg{width:28px;height:28px}
+.barra nav{display:flex;gap:24px;font-size:16px;color:var(--muted)}
+.barra nav a{text-decoration:none}
+.barra nav a:hover{color:var(--text)}
+h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,50px)}
+:focus-visible{outline:3px solid var(--cuotas);outline-offset:4px;border-radius:8px}
+footer{border-top:1px solid var(--track);margin-top:96px;padding:30px 0 44px;color:var(--muted);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px}
+footer .fin{margin-left:auto}
+
+.hero{padding-top:44px}
+h1{font-size:clamp(42px,8.2vw,92px);max-width:11em}
+.bajada{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:34em;margin:22px 0 52px}
+.panel{background:var(--card);border-radius:28px;padding:clamp(22px,4vw,44px)}
+.lectura{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 32px}
+.total{font-size:clamp(24px,3.8vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.queda{color:var(--muted)}
+.meses{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4vw,16px);margin-top:26px}
+.mes{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:16px;cursor:pointer;text-align:left}
+.mes .pila{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:clamp(190px,30vw,300px);opacity:.5;transition:opacity .2s}
+.mes:hover .pila{opacity:.8}
+.mes[aria-pressed=true] .pila{opacity:1}
+.mes[aria-pressed=true]{color:var(--text);font-weight:600}
+.mes i{display:block;border-radius:4px;transform-origin:bottom}
+.mes i:first-child{border-radius:12px 12px 4px 4px}
+.mes i:last-child{border-radius:4px 4px 12px 12px}
+.mes i:only-child{border-radius:12px}
+.mes span{display:block;padding-top:10px}
+.f{background:var(--fijos)}.c{background:var(--cuotas)}.r{background:var(--resumen)}
+.detalle{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px 40px;margin-top:28px;min-height:118px;align-content:start}
+.detalle li{display:flex;align-items:center;gap:10px}
+.detalle b{margin-left:auto;font-weight:600}
+.detalle .punto{width:11px;height:11px;border-radius:4px;flex:none}
+.nota{color:var(--muted);font-size:15px;margin-top:22px}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center;margin-top:112px}
+.fila>div:first-child p{color:var(--muted);margin-top:16px;max-width:32em}
+.paso{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:500}
+.paso div{display:flex;align-items:center;gap:6px}
+.paso button{width:44px;height:44px;border-radius:50%;border:0;background:var(--track);color:var(--text);font:600 22px/1 inherit;font-family:inherit;font-size:22px;cursor:pointer}
+.paso button:disabled{opacity:.35;cursor:default}
+.paso output{width:46px;text-align:center;font-weight:600;font-size:24px}
+.progreso{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:24px 0 20px}
+.progreso i{height:12px;border-radius:4px;background:var(--track)}
+.progreso i.ok{background:var(--cuotas)}
+.termina{background:var(--cuotas);color:var(--bg);font-weight:600;border-radius:14px;padding:14px 16px}
+.aviso{background:var(--text);color:var(--bg);border-radius:22px;padding:18px 20px;display:flex;gap:14px;align-items:center}
+.aviso span{width:46px;height:46px;border-radius:13px;background:var(--bg);display:grid;place-items:center;flex:none}
+.aviso span svg{width:26px;height:26px}
+.aviso b{display:block;font-weight:600}
+.lista{margin-top:112px}
+.lista dl{margin-top:28px;border-top:1px solid var(--track)}
+.lista dl div{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:6px 40px;padding:20px 0;border-bottom:1px solid var(--track)}
+.lista dt{font-weight:600;font-size:20px;letter-spacing:-.02em}
+.lista dd{color:var(--muted)}
+.cierre{margin-top:112px}
+.cierre p{color:var(--muted);margin:16px 0 26px;max-width:34em}
+.boton{display:inline-block;background:var(--cuotas);color:var(--bg);font-weight:600;text-decoration:none;border-radius:16px;padding:15px 24px}
+.boton:hover{background:#ffcd9b}
+@media (max-width:760px){
+  .fila{grid-template-columns:1fr;margin-top:84px}
+  .lista,.cierre{margin-top:84px}
+  .lista dl div{grid-template-columns:1fr}
+  .barra nav a:not(:last-child){display:none}
+  .mes{font-size:14px}
+  .lectura{min-height:118px;align-content:flex-start}
+  footer .fin{margin-left:0}
+}
+@media (prefers-reduced-motion:no-preference){
+  .mes i{animation:crece .6s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--n)*55ms)}
+  @keyframes crece{from{transform:scaleY(0)}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap barra">
+  <a class="logo" href="/"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c0"><rect x="0" y="0" width="28" height="100" rx="8"/></clipPath><clipPath id="c1"><rect x="36" y="28" width="28" height="72" rx="8"/></clipPath><clipPath id="c2"><rect x="72" y="54" width="28" height="46" rx="8"/></clipPath></defs><g clip-path="url(#c0)"><rect x="0" y="54" width="28" height="46" fill="#5fa8b8"/><rect x="0" y="28" width="28" height="22" fill="#ffbe7d"/><rect x="0" y="0" width="28" height="24" fill="#f3e9d2"/></g><g clip-path="url(#c1)"><rect x="36" y="54" width="28" height="46" fill="#5fa8b8"/><rect x="36" y="28" width="28" height="22" fill="#ffbe7d"/></g><g clip-path="url(#c2)"><rect x="72" y="54" width="28" height="46" fill="#5fa8b8"/></g></svg> GastosApp</a>
+  <nav aria-label="Secciones"><a href="#cuotas">Cuotas</a><a href="#avisos">Recordatorios</a><a href="#contacto">Contacto</a></nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>Mirá los meses que vienen antes de que lleguen</h1>
+    <p class="bajada">GastosApp suma tus gastos fijos, tus cuotas y los resúmenes de la tarjeta, y te dice cuánta plata ya tenés comprometida cada mes.</p>
+    <div class="panel">
+      <div class="lectura" aria-live="polite">
+        <p class="total" id="total">Tocá un mes para ver qué hay que pagar</p>
+        <p class="queda" id="queda"></p>
+      </div>
+      <div class="meses" id="meses" role="group" aria-label="Elegí un mes"></div>
+      <ul class="detalle" id="detalle"></ul>
+    </div>
+    <p class="nota">Es un ejemplo, con un ingreso de $1.450.000 por mes. Tocá los meses: cada cuota que se termina libera plata.</p>
+  </section>
+
+  <section class="wrap fila" id="cuotas">
+    <div>
+      <h2>Decile en qué cuota vas y listo</h2>
+      <p>No hace falta que te acuerdes de cuándo compraste. Con la cuota que pagás este mes, GastosApp calcula cuándo terminás y deja de sumarla cuando corresponde.</p>
+    </div>
+    <div class="panel">
+      <div class="paso">
+        <span id="pregunta">¿Cuál pagás este mes?</span>
+        <div role="group" aria-labelledby="pregunta">
+          <button type="button" id="menos" aria-label="Una cuota menos">−</button>
+          <output id="cuota">4</output>
+          <button type="button" id="mas" aria-label="Una cuota más">+</button>
+        </div>
+      </div>
+      <div class="progreso" id="progreso" aria-hidden="true"></div>
+      <p class="termina" id="termina" aria-live="polite">Son 12 cuotas</p>
+    </div>
+  </section>
+
+  <section class="wrap fila" id="avisos">
+    <div>
+      <h2>Te avisa el día que vence</h2>
+      <p>Elegís qué gastos querés que te recuerde y qué día vencen. El aviso sale de tu propio teléfono, todos los meses, sin volver a cargar nada.</p>
+    </div>
+    <div class="aviso"><span><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="c0"><rect x="0" y="0" width="28" height="100" rx="8"/></clipPath><clipPath id="c1"><rect x="36" y="28" width="28" height="72" rx="8"/></clipPath><clipPath id="c2"><rect x="72" y="54" width="28" height="46" rx="8"/></clipPath></defs><g clip-path="url(#c0)"><rect x="0" y="54" width="28" height="46" fill="#5fa8b8"/><rect x="0" y="28" width="28" height="22" fill="#ffbe7d"/><rect x="0" y="0" width="28" height="24" fill="#f3e9d2"/></g><g clip-path="url(#c1)"><rect x="36" y="54" width="28" height="46" fill="#5fa8b8"/><rect x="36" y="28" width="28" height="22" fill="#ffbe7d"/></g><g clip-path="url(#c2)"><rect x="72" y="54" width="28" height="46" fill="#5fa8b8"/></g></svg></span><div><b>Hoy vence Alquiler</b>$620.000</div></div>
+  </section>
+
+  <section class="wrap lista">
+    <h2>Lo que hace, sin vueltas</h2>
+    <dl>
+      <div><dt>Varias monedas</dt><dd>Cargá gastos en pesos, dólares o la que uses. Vos ponés el tipo de cambio y los totales se muestran en pesos.</dd></div>
+      <div><dt>Tarjetas</dt><dd>Las compras en cuotas y el total de cada resumen, en un mismo lugar.</dd></div>
+      <div><dt>Tus categorías</dt><dd>Usá las que trae o creá las tuyas, con su color y su emoji.</dd></div>
+      <div><dt>Tus datos</dt><dd>No se conecta con tu banco ni te pide números de tarjeta. Podés eliminar tu cuenta y todo lo que cargaste desde la app.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap cierre" id="contacto">
+    <h2>Muy pronto en Android y iPhone</h2>
+    <p>Estamos preparando la publicación en Google Play y App Store. Si querés probarla antes, escribime y te sumo.</p>
+    <a class="boton" href="mailto:contacto@sebastiangomez.com.ar?subject=Quiero%20probar%20GastosApp">Quiero probarla</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="/privacidad/">Política de privacidad</a>
+    <a href="/privacidad/#eliminar">Eliminar mi cuenta</a>
+    <a href="mailto:contacto@sebastiangomez.com.ar">contacto@sebastiangomez.com.ar</a>
+    <span class="fin">Hecho por <a href="https://sebastiangomez.com.ar">Sebastián Gómez</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var hoy = new Date();
+  function mes(n) { return new Date(hoy.getFullYear(), hoy.getMonth() + n, 1); }
+  function nombre(n) { return MESES[mes(n).getMonth()]; }
+  function plata(n) { return '$' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
+  function id(x) { return document.getElementById(x); }
+
+  // Datos de ejemplo. "hasta" es el último mes en que se paga, contando desde este (0).
+  var INGRESO = 1450000;
+  var GASTOS = [
+    { nombre: 'Alquiler', monto: 620000, tipo: 'f', hasta: 99 },
+    { nombre: 'Prepaga', monto: 148000, tipo: 'f', hasta: 99 },
+    { nombre: 'Notebook', monto: 185000, tipo: 'c', hasta: 3, cuotas: 12 },
+    { nombre: 'Heladera', monto: 98000, tipo: 'c', hasta: 1, cuotas: 6 },
+    { nombre: 'Resumen de la Visa', monto: 210000, tipo: 'r', hasta: 0 }
+  ];
+  function deMes(n) { return GASTOS.filter(function (g) { return n <= g.hasta; }); }
+  function suma(lista) { return lista.reduce(function (t, g) { return t + g.monto; }, 0); }
+  var maximo = suma(deMes(0));
+
+  function elegir(n) {
+    [].forEach.call(id('meses').children, function (b, i) { b.setAttribute('aria-pressed', String(i === n)); });
+    var lista = deMes(n), total = suma(lista);
+    id('total').textContent = 'En ' + nombre(n) + ' tenés comprometidos ' + plata(total);
+    id('queda').textContent = 'Te quedan ' + plata(INGRESO - total);
+    id('detalle').innerHTML = lista.map(function (g) {
+      var cuota = g.cuotas ? ', cuota ' + (g.cuotas - g.hasta + n) + ' de ' + g.cuotas : '';
+      return '<li><span class="punto ' + g.tipo + '"></span>' + g.nombre + cuota + '<b>' + plata(g.monto) + '</b></li>';
+    }).join('');
+  }
+  for (var n = 0; n < 6; n++) (function (n) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'mes'; b.style.setProperty('--n', n);
+    var tramos = ['r', 'c', 'f'].map(function (t) {
+      var s = suma(deMes(n).filter(function (g) { return g.tipo === t; }));
+      return s ? '<i class="' + t + '" style="height:' + (s / maximo * 100) + '%"></i>' : '';
+    }).join('');
+    var corto = nombre(n).slice(0, 3);
+    b.innerHTML = '<div class="pila">' + tramos + '</div><span>' + corto.charAt(0).toUpperCase() + corto.slice(1) + '</span>';
+    b.setAttribute('aria-label', nombre(n) + ': ' + plata(suma(deMes(n))));
+    b.onclick = function () { elegir(n); };
+    id('meses').appendChild(b);
+  })(n);
+  elegir(1);
+
+  var TOTAL = 12, actual = 4;
+  function cuotas() {
+    var fin = mes(TOTAL - actual);
+    id('cuota').textContent = actual;
+    id('menos').disabled = actual === 1;
+    id('mas').disabled = actual === TOTAL;
+    id('progreso').innerHTML = Array.from({ length: TOTAL }, function (_, i) { return '<i' + (i < actual ? ' class="ok"' : '') + '></i>'; }).join('');
+    id('termina').textContent = actual === TOTAL ? 'Es la última de 12: terminás este mes'
+      : 'Son 12 cuotas: terminás en ' + MESES[fin.getMonth()] + ' de ' + fin.getFullYear();
+  }
+  id('menos').onclick = function () { actual--; cuotas(); };
+  id('mas').onclick = function () { actual++; cuotas(); };
+  cuotas();
+})();
+</script>
+</body>
+</html>

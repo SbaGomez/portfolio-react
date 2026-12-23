@@ -84,6 +84,29 @@ const fichas: Proyecto[] = [
     anonimo: false,
   },
   {
+    slug: "gastosapp",
+    titulo: "GastosApp",
+    anio: "2026",
+    resumen:
+      "App móvil de gastos personales que mira hacia adelante: suma gastos fijos, cuotas y resúmenes de tarjeta, y muestra cuánto ya está comprometido en los próximos meses.",
+    descripcion: [
+      "App para Android e iPhone. En lugar de registrar lo que ya se gastó, proyecta los meses que vienen: cada compra en cuotas suma solo hasta que termina, así se ve cuándo se libera plata.",
+      "Corre sobre Firebase, sin servidor propio: las pantallas leen en tiempo real de Firestore y las reglas de la base garantizan que cada persona acceda solo a sus datos.",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Firebase Auth", "Firestore", "Zustand", "Jest"],
+    metricas: { lineas: 3433, commits: 52, periodo: "may 2026 – dic 2026" },
+    destacados: [
+      "Calendario de cuotas calculado a partir de una sola pregunta: cuál se paga este mes.",
+      "Recordatorios de vencimiento programados en el teléfono con 12 meses de anticipación, sin servidor de notificaciones.",
+      "Montos en formato argentino y varias monedas, convertidas a la principal con el tipo de cambio que carga cada persona.",
+      "Ingreso con Google, Apple o email, y eliminación de la cuenta con todos sus datos desde la app.",
+      "Cálculos de cuotas, proyección, montos y recordatorios cubiertos por 68 tests.",
+    ],
+    links: { demo: "https://gastosapp.sebastiangomez.com.ar" },
+    imagenes: [],
+    anonimo: false,
+  },
+  {
     slug: "linealizador-svg",
     titulo: "Linealizador SVG",
     anio: "2026",
